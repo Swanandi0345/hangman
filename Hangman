@@ -1,0 +1,33 @@
+import random
+
+words = ["python", "guitar", "mango", "planet", "bridge"]
+word = random.choice(words)
+
+guessed = []
+wrong = 0
+
+print("Welcome to Hangman!")
+print("_ " * len(word))
+
+while wrong < 6:
+    guess = input("Guess a letter: ")
+
+    if guess in word:
+        guessed.append(guess)
+        print("Correct!")
+    else:
+        wrong += 1
+        print(f"Wrong! {6 - wrong} chances left.")
+    display = ""
+    for letter in word:
+        if letter in guessed:
+            display += letter + " "
+        else:
+            display += "_ "
+    print(display)
+if "_" not in display:
+        print("You Win!")
+        break
+
+else:
+    print(f"Game Over! The word was: {word}")
